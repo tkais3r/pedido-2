@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedido de Namoro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:3rem;
+    color:#fff;
+    margin-bottom:40px;
+}
+
+.buttons{
+    position:relative;
+    width:400px;
+    height:200px;
+}
+
+button{
+    width:90px;
+    height:90px;
+    border:none;
+    border-radius:50%;
+    font-size:1.2rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+#sim{
+    background:#4CAF50;
+    color:white;
+    margin-right:30px;
+}
+
+#sim:hover{
+    transform:scale(1.08);
+}
+
+#nao{
+    position:absolute;
+    background:#e53935;
+    color:white;
+    left:220px;
+    top:55px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Namora comigo?</h1>
+
+    <div class="buttons">
+        <button id="sim">Sim</button>
+        <button id="nao">Não</button>
+    </div>
+</div>
+
+<script>
+const nao = document.getElementById("nao");
+
+function fugir() {
+    const maxX = window.innerWidth - nao.offsetWidth;
+    const maxY = window.innerHeight - nao.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    nao.style.position = "fixed";
+    nao.style.left = `${x}px`;
+    nao.style.top = `${y}px`;
+}
+
+nao.addEventListener("mouseenter", fugir);
+nao.addEventListener("click", (e) => {
+    e.preventDefault();
+    fugir();
+});
+
+document.getElementById("sim").addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+            color:white;
+            font-family:Arial,sans-serif;
+            font-size:3rem;
+            text-align:center;
+        ">
+            Eu sabia que você iria dizer sim!
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
